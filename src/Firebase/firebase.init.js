@@ -7,12 +7,12 @@ import { getAuth } from "firebase/auth";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyAdIUreXiMqFhW7sqWqmu59qncMLN3kkbA",
-  authDomain: "smart-deals1.firebaseapp.com",
-  projectId: "smart-deals1",
-  storageBucket: "smart-deals1.firebasestorage.app",
-  messagingSenderId: "145859593475",
-  appId: "1:145859593475:web:ff7a30c5302f85b4491536"
+  apiKey: import.meta.env.VITE_APIKEY,
+  authDomain: import.meta.env.VITE_AUTHDOMAIN,
+  projectId: import.meta.env.VITE_PROJECTID,
+  storageBucket: import.meta.env.VITE_STORAGEBUCKET,
+  messagingSenderId: import.meta.env.VITE_MESSAGINGSENDERID,
+  appId: import.meta.env.VITE_APPID,
 };
 
 

@@ -10,6 +10,8 @@ import AuthProvider from './context/AuthProvider.jsx';
 import Register from './components/Register/Register.jsx';
 import Login from './components/Login/Login.jsx';
 import ProductDetail from './components/ProductDetail/ProductDetail.jsx';
+import MyProducts from './components/myProducts/MyProducts.jsx';
+import MyBids from './components/mYbIDS/MyBids.jsx';
 
 const router = createBrowserRouter([
   {
@@ -31,6 +33,14 @@ const router = createBrowserRouter([
       {
         path: 'login',
         element: <Login/>
+      },
+      {
+        path: 'myProducts',
+        element: <MyProducts/>
+      },
+      {
+        path: 'myBids',
+        element: <MyBids/>
       },
       {
         path: 'productDetail/:id',
