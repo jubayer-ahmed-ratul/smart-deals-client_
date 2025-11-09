@@ -5,10 +5,15 @@ import Swal from "sweetalert2";
 const MyBids = () => {
   const { user } = useContext(AuthContext);
   const [bids, setBids] = useState([]);
+  console.log('token',user.accessToken)
 
   useEffect(() => {
     if (user?.email) {
-      fetch(`http://localhost:3000/bids?email=${user.email}`)
+     fetch(`http://localhost:3000/bids?email=${encodeURIComponent(user.email)}`, {
+  headers: {
+    authorization: `Bearer ${user.accessToken}`,
+                  }
+      })
         .then((res) => res.json())
         .then((data) => {
           console.log("My Bids:", data);
@@ -17,9 +22,8 @@ const MyBids = () => {
         })
         .catch((err) => console.error("Error fetching bids:", err));
     }
-  }, [user?.email]);
+  }, [user]);
 
-  // ✅ Remove bid with SweetAlert2 confirmation
   const handleRemoveBid = (bidId) => {
     Swal.fire({
       title: "Are you sure?",

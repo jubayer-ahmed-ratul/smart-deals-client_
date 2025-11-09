@@ -19,8 +19,8 @@ const Navbar = () => {
 
   const extraLinks = user
     ? [
-        { name: "My Products", to: "/my-products" },
-        { name: "My Bids", to: "/my-bids" },
+        { name: "My Products", to: "/myProducts" },
+        { name: "My Bids", to: "/myBids" },
       ]
     : [];
 

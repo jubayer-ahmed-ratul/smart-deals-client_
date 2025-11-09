@@ -12,6 +12,7 @@ import Login from './components/Login/Login.jsx';
 import ProductDetail from './components/ProductDetail/ProductDetail.jsx';
 import MyProducts from './components/myProducts/MyProducts.jsx';
 import MyBids from './components/mYbIDS/MyBids.jsx';
+import PrivateRoute from './Routes/PrivateRoute.jsx';
 
 const router = createBrowserRouter([
   {
@@ -36,16 +37,16 @@ const router = createBrowserRouter([
       },
       {
         path: 'myProducts',
-        element: <MyProducts/>
+        element:  <PrivateRoute><MyProducts></MyProducts></PrivateRoute>
       },
       {
         path: 'myBids',
-        element: <MyBids/>
+        element:<PrivateRoute> <MyBids></MyBids></PrivateRoute>
       },
       {
         path: 'productDetail/:id',
         loader:({params})=>fetch(`http://localhost:3000/products/${params.id}`),
-       element:<ProductDetail></ProductDetail>
+       element:<PrivateRoute><ProductDetail></ProductDetail></PrivateRoute>
       }
     ]
   }
